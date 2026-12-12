@@ -1,0 +1,15 @@
+{
+  "name": "dial-coaching",
+  "displayName": "Dial Coaching",
+  "version": "1.0.1",
+  "description": "Run daily and weekly coaching check-ins with your Dial nutrition, weight and workout logs.",
+  "author": {
+    "name": "MacroMatic LLC",
+    "url": "https://dial.macromatic.space/"
+  },
+  "homepage": "https://dial.macromatic.space/",
+  "icon": "./.claude-plugin/icon.jpg",
+  "documentationUrl": "https://dial.macromatic.space/connect",
+  "supportUrl": "https://dial.macromatic.space/support",
+  "privacyPolicyUrl": "https://dial.macromatic.space/privacy"
+}

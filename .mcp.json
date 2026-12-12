@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dial": {
+      "type": "http",
+      "url": "https://dial.macromatic.space/mcp"
+    }
+  }
+}
