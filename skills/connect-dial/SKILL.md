@@ -9,7 +9,7 @@ Look for Dial's `get_coaching_check_in_snapshot` using normal connected-tool dis
 
 If a read cannot run, give the next step that matches what Claude or Dial reports.
 
-- Connector absent or turned off: have the user enable Dial for the conversation or open **Dial Coaching → Connectors → Dial**. The [Dial directory listing](https://claude.ai/directory/connectors/dial) is the direct link.
+- Connector absent or turned off: have the user enable Dial for the conversation. If Dial is missing there, have them open **Dial Coaching → Connectors → Dial** or find **Dial** in Claude’s connector directory.
 - Authorization required or expired: have the user choose **Connect** or **Reconnect** and use their existing Dial account through the normal approval flow.
 - Organization, permission, or Dial Pro restriction: explain the reported block. Use the existing Claude and Dial approval or entitlement flow if the user wants to resolve it.
 - Connector connected but the snapshot tool is missing: explain that this conversation cannot run a live check-in. Use a surface that exposes the snapshot tool. A missing tool alone does not establish that the user's sign-in expired.
@@ -25,6 +25,6 @@ Start only after a successful live snapshot and an explicit request for recurren
 - For the daily time use `dailyReminderHour` and `dailyReminderMinute`, falling back to `reminderHour` and `reminderMinute` for a daily cadence whose separate time is absent. For the weekly time use `reminderHour` and `reminderMinute`. `reviewWeekday` uses ISO weekdays, with Monday as 1 and Sunday as 7.
 - Use the coaching plan's IANA time zone, defaulting to the snapshot's `plan.timeZone` if needed. Ask only for details still missing.
 
-Check for an existing daily or weekly Dial task in [Scheduled](https://claude.ai/scheduled-task). Reuse a matching task or use the native edit flow for a requested change. If you cannot inspect existing tasks, have the user check Scheduled before creating another.
+Check Claude’s **Scheduled** page for an existing daily or weekly Dial task. Reuse a matching task or use the native edit flow for a requested change. If you cannot inspect existing tasks, have the user check Scheduled before creating another.
 
 When this Claude surface supports scheduling, use its normal review and Schedule action. Include the cadence, local time and zone, a fresh `get_coaching_check_in_snapshot({})` read per run, and the corresponding daily or weekly workflow. Keep scheduled runs read-only and report access errors in the task result. Leave target changes for interactive review and approval. Report a schedule as active only after Claude confirms it. If scheduling or Dial access is unavailable on the surface, offer on-demand check-ins after Dial access is available.
